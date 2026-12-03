@@ -7,7 +7,7 @@ export const site = {
   name: 'Abhisek Chowdhury',
   firstName: 'Abhisek',
   role: 'Software Engineer',
-  heroLine: 'I build products people use at scale.',
+  heroLine: 'I build products people use at scale and find value for.',
   bio: [
     'I am a Software Engineer with about 5 years of experience. I like building products that people use at scale and find real value in.',
     'At LandSure Systems, I migrated a legacy backend to Spring Boot microservices serving 100K+ users, cut response times from about 8 seconds to under 1, and rebuilt 10+ workflows in Angular.',
