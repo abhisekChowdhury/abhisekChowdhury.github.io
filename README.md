@@ -107,7 +107,3 @@ Every push to `main` runs lint, type-check, unit tests, the build, and the brows
 ## Custom domain
 
 The domain `abhisekchowdhury.is-a.dev` comes from [is-a.dev](https://is-a.dev), a free subdomain service for developers. It points a CNAME record at `abhisekchowdhury.github.io`. After the request is approved, set the custom domain under **Settings > Pages** and turn on **Enforce HTTPS**.
-
-## Credits
-
-Layout inspired by [benscott.dev](https://benscott.dev).
