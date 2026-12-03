@@ -1,6 +1,13 @@
 // Everything about the site owner lives here. Edit this file to change the text on the page.
 
-export const SECTION_IDS = ['home', 'about', 'projects', 'contact'] as const
+export const SECTION_IDS = [
+  'home',
+  'about',
+  'experience',
+  'projects',
+  'testimonials',
+  'contact',
+] as const
 export type SectionId = (typeof SECTION_IDS)[number]
 
 export const site = {
