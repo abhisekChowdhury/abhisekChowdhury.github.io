@@ -1,0 +1,34 @@
+import { z } from 'zod'
+
+export const GITHUB_PROFILE = 'https://github.com/abhisekChowdhury'
+
+export const categories = [
+  'AI Engineering',
+  'Full-Stack and Mobile',
+  'Data and Machine Learning',
+  'Game Development',
+] as const
+
+export type Category = (typeof categories)[number]
+
+export const projectSchema = z.object({
+  // Used for keys and test ids. Lowercase letters, numbers and dashes only.
+  slug: z.string().regex(/^[a-z0-9-]+$/, 'Use lowercase letters, numbers and dashes'),
+  title: z.string().min(1),
+  description: z.string().min(1),
+  category: z.enum(categories),
+  tech: z.array(z.string().min(1)).min(1),
+  // Every project must point to a repo on Abhisek's GitHub account.
+  repoUrl: z.string().startsWith(`${GITHUB_PROFILE}/`),
+  // Private repos show a "Private repository" label instead of a GitHub link.
+  repoPrivate: z.boolean().default(false),
+  liveUrl: z.string().startsWith('https://').optional(),
+  liveLabel: z.string().min(1).optional(),
+  // Path inside /public, for example /screenshots/my-project.png
+  screenshot: z.string().regex(/^\/screenshots\/[a-z0-9-]+\.(svg|png|jpe?g|webp)$/),
+  // Featured projects get the large alternating rows. The rest go in the grid.
+  featured: z.boolean().default(false),
+})
+
+export type ProjectInput = z.input<typeof projectSchema>
+export type Project = z.output<typeof projectSchema>
