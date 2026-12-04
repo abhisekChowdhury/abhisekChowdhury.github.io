@@ -33,13 +33,42 @@ export const projectSchema = z.object({
 export type ProjectInput = z.input<typeof projectSchema>
 export type Project = z.output<typeof projectSchema>
 
+// A plain bullet, or a titled group of bullets (for example one per course taught).
+const highlightSchema = z.union([
+  z.string().min(1),
+  z.object({
+    heading: z.string().min(1),
+    items: z.array(z.string().min(1)).min(1),
+  }),
+])
+
 export const experienceSchema = z.object({
   role: z.string().min(1),
   company: z.string().min(1),
-  highlights: z.array(z.string().min(1)).min(1),
+  companyUrl: z.string().startsWith('https://').optional(),
+  // Path inside /public, for example /experience/logos/my-company.png
+  logo: z.string().regex(/^\/experience\/logos\/[a-z0-9-]+\.(svg|png|jpe?g|webp)$/),
+  category: z.string().min(1),
+  employmentType: z.string().min(1).optional(),
+  // As shown on LinkedIn, for example "Apr 2022 - Jun 2025" or "Aug 2026 - Present".
+  dates: z.string().min(1),
+  location: z.string().min(1),
+  workMode: z.enum(['On-site', 'Hybrid', 'Remote']).optional(),
+  highlights: z.array(highlightSchema).min(1),
+  media: z
+    .array(
+      z.object({
+        title: z.string().min(1),
+        url: z.string().startsWith('https://'),
+        image: z.string().regex(/^\/experience\/media\/[a-z0-9-]+\.(svg|png|jpe?g|webp)$/),
+        alt: z.string().min(1),
+      }),
+    )
+    .default([]),
 })
 
 export type ExperienceInput = z.input<typeof experienceSchema>
+export type Experience = z.output<typeof experienceSchema>
 
 export const recommendationSchema = z.object({
   quote: z.string().min(1),

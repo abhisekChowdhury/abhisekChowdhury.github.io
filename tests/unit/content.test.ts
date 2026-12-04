@@ -10,7 +10,7 @@ import {
 } from '../../src/content/schema'
 import { site } from '../../src/content/site'
 import { skills } from '../../src/content/skills'
-import { experience } from '../../src/content/experience'
+import { experience, experienceEntries } from '../../src/content/experience'
 import { recommendations } from '../../src/content/recommendations'
 
 describe('projects content', () => {
@@ -68,6 +68,16 @@ describe('experience content', () => {
     for (const entry of experience) {
       const result = experienceSchema.safeParse(entry)
       expect(result.success, JSON.stringify(result.error?.issues)).toBe(true)
+    }
+  })
+
+  it('has a file in public/ for every logo and media image', () => {
+    for (const entry of experienceEntries) {
+      const images = [entry.logo, ...entry.media.map((item) => item.image)]
+      for (const image of images) {
+        const file = join(process.cwd(), 'public', image)
+        expect(existsSync(file), `${entry.company}: missing ${image}`).toBe(true)
+      }
     }
   })
 })

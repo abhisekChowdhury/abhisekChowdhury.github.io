@@ -6,7 +6,7 @@ import { useScrolled } from '../hooks/useScrolled'
 const NAV_LINKS: { id: SectionId; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'experience', label: 'Work Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'recommendations', label: 'Recommendations' },
   { id: 'contact', label: 'Contact' },

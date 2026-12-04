@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { featuredProjects, moreProjects } from '../../src/content/projects'
+import { experience } from '../../src/content/experience'
 
 const mainNav = (page: Page) => page.getByRole('navigation', { name: 'Main' })
 
@@ -23,7 +24,7 @@ test('nav links scroll to each section and highlight it', async ({ page, isMobil
 
   for (const [label, id] of [
     ['About', 'about'],
-    ['Experience', 'experience'],
+    ['Work Experience', 'experience'],
     ['Projects', 'projects'],
     ['Recommendations', 'recommendations'],
     ['Contact', 'contact'],
@@ -65,14 +66,28 @@ test('featured projects link to their GitHub repos', async ({ page }) => {
 test('category filters change the project grid', async ({ page }) => {
   await page.goto('/#projects')
   const grid = page.getByRole('list', { name: 'More projects' })
+  const filters = page.getByRole('group', { name: 'Filter projects by category' })
   await expect(grid.getByRole('article')).toHaveCount(moreProjects.length)
 
-  await page.getByRole('button', { name: 'Data and Machine Learning' }).click()
+  await filters.getByRole('button', { name: 'Data and Machine Learning' }).click()
   const dataProjects = moreProjects.filter((p) => p.category === 'Data and Machine Learning')
   await expect(grid.getByRole('article')).toHaveCount(dataProjects.length)
 
-  await page.getByRole('button', { name: 'All' }).click()
+  await filters.getByRole('button', { name: 'All' }).click()
   await expect(grid.getByRole('article')).toHaveCount(moreProjects.length)
+})
+
+test('category filters change the work experience list', async ({ page }) => {
+  await page.goto('/#experience')
+  const section = page.locator('#experience')
+  const filters = page.getByRole('group', { name: 'Filter work experience by category' })
+  await expect(section.getByRole('article')).toHaveCount(experience.length)
+
+  await filters.getByRole('button', { name: 'Teaching' }).click()
+  await expect(section.getByRole('article')).toHaveCount(1)
+
+  await filters.getByRole('button', { name: 'All' }).click()
+  await expect(section.getByRole('article')).toHaveCount(experience.length)
 })
 
 test('contact form shows errors for empty fields', async ({ page }) => {
