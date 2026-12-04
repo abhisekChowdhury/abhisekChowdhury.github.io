@@ -7,6 +7,7 @@ const NAV_LINKS: { id: SectionId; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Work Experience' },
+  { id: 'education', label: 'Education' },
   { id: 'projects', label: 'Projects' },
   { id: 'recommendations', label: 'Recommendations' },
   { id: 'contact', label: 'Contact' },
@@ -37,7 +38,7 @@ export function Nav({ activeSection }: NavProps) {
 
         <button
           type="button"
-          className="p-2 text-xl text-white md:hidden"
+          className="p-2 text-xl text-white lg:hidden"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
           aria-controls="nav-links"
@@ -50,7 +51,7 @@ export function Nav({ activeSection }: NavProps) {
           id="nav-links"
           className={`${
             menuOpen ? 'flex' : 'hidden'
-          } absolute inset-x-0 top-16 flex-col gap-1 bg-nav px-6 pb-4 md:static md:flex md:flex-row md:gap-8 md:bg-transparent md:p-0`}
+          } absolute inset-x-0 top-16 flex-col gap-1 bg-nav px-6 pb-4 lg:static lg:flex lg:flex-row lg:gap-6 lg:bg-transparent lg:p-0`}
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id
@@ -60,7 +61,7 @@ export function Nav({ activeSection }: NavProps) {
                   href={`#${link.id}`}
                   aria-current={isActive ? 'true' : undefined}
                   onClick={() => setMenuOpen(false)}
-                  className={`block py-2 text-lg tracking-wide transition-colors md:py-0 ${
+                  className={`block py-2 text-lg tracking-wide transition-colors lg:py-0 ${
                     isActive ? 'text-accent' : 'text-white hover:text-accent'
                   }`}
                 >

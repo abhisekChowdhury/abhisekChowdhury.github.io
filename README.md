@@ -64,6 +64,7 @@ All text and data live in `src/content/`. You should not need to touch the compo
 | `site.ts`            | Name, hero line, bio, social links, avatar, Formspree form ID   |
 | `projects.ts`        | Every project. The first 4 marked `featured` get the large rows |
 | `experience.ts`      | Professional experience and accomplishments                     |
+| `education.ts`       | Degrees and schools, with coursework and activities             |
 | `recommendations.ts` | Recommendations approved for publication                        |
 | `skills.ts`          | Skill tiles in the About section                                |
 | `schema.ts`          | The rules each content entry must follow (checked by the tests) |

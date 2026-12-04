@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { featuredProjects, moreProjects, projects, rawProjects } from '../../src/content/projects'
 import {
+  educationSchema,
   experienceSchema,
   GITHUB_PROFILE,
   projectSchema,
@@ -10,6 +11,7 @@ import {
 } from '../../src/content/schema'
 import { site } from '../../src/content/site'
 import { skills } from '../../src/content/skills'
+import { education, educationEntries } from '../../src/content/education'
 import { experience, experienceEntries } from '../../src/content/experience'
 import { recommendations } from '../../src/content/recommendations'
 
@@ -78,6 +80,33 @@ describe('experience content', () => {
         const file = join(process.cwd(), 'public', image)
         expect(existsSync(file), `${entry.company}: missing ${image}`).toBe(true)
       }
+    }
+  })
+})
+
+describe('education content', () => {
+  it('matches the education schema', () => {
+    for (const entry of education) {
+      const result = educationSchema.safeParse(entry)
+      expect(result.success, JSON.stringify(result.error?.issues)).toBe(true)
+    }
+  })
+
+  it('has a file in public/ for every logo and media image', () => {
+    for (const entry of educationEntries) {
+      const images = [entry.logo, ...entry.media.map((item) => item.image)].filter(
+        (image) => image !== undefined,
+      )
+      for (const image of images) {
+        const file = join(process.cwd(), 'public', image)
+        expect(existsSync(file), `${entry.school}: missing ${image}`).toBe(true)
+      }
+    }
+  })
+
+  it('gives every school without a logo some initials to show instead', () => {
+    for (const entry of educationEntries.filter((e) => !e.logo)) {
+      expect(entry.initials, entry.school).toBeTruthy()
     }
   })
 })

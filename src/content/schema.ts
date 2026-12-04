@@ -33,6 +33,17 @@ export const projectSchema = z.object({
 export type ProjectInput = z.input<typeof projectSchema>
 export type Project = z.output<typeof projectSchema>
 
+// A linked post or article with a thumbnail, shown under a work or education entry.
+export const mediaItemSchema = z.object({
+  title: z.string().min(1),
+  url: z.string().startsWith('https://'),
+  // Path inside /public, for example /experience/media/my-post.png
+  image: z.string().regex(/^\/(experience|education)\/media\/[a-z0-9-]+\.(svg|png|jpe?g|webp)$/),
+  alt: z.string().min(1),
+})
+
+export type MediaItem = z.output<typeof mediaItemSchema>
+
 // A plain bullet, or a titled group of bullets (for example one per course taught).
 const highlightSchema = z.union([
   z.string().min(1),
@@ -55,20 +66,35 @@ export const experienceSchema = z.object({
   location: z.string().min(1),
   workMode: z.enum(['On-site', 'Hybrid', 'Remote']).optional(),
   highlights: z.array(highlightSchema).min(1),
-  media: z
-    .array(
-      z.object({
-        title: z.string().min(1),
-        url: z.string().startsWith('https://'),
-        image: z.string().regex(/^\/experience\/media\/[a-z0-9-]+\.(svg|png|jpe?g|webp)$/),
-        alt: z.string().min(1),
-      }),
-    )
-    .default([]),
+  media: z.array(mediaItemSchema).default([]),
 })
 
 export type ExperienceInput = z.input<typeof experienceSchema>
 export type Experience = z.output<typeof experienceSchema>
+
+export const educationLevels = ['Graduate', 'Undergraduate', 'High School'] as const
+
+export const educationSchema = z.object({
+  level: z.enum(educationLevels),
+  program: z.string().min(1),
+  school: z.string().min(1),
+  schoolUrl: z.string().startsWith('https://').optional(),
+  // Path inside /public, for example /education/logos/my-school.png. Without one, initials show.
+  logo: z
+    .string()
+    .regex(/^\/education\/logos\/[a-z0-9-]+\.(svg|png|jpe?g|webp)$/)
+    .optional(),
+  // Shown in the placeholder tile when there is no logo, for example "ACS".
+  initials: z.string().min(1).max(4).optional(),
+  // As shown on LinkedIn, for example "Jun 2025 - Jun 2026" or "2014 - 2018".
+  dates: z.string().min(1),
+  coursework: z.array(z.string().min(1)).default([]),
+  activities: z.string().min(1).optional(),
+  media: z.array(mediaItemSchema).default([]),
+})
+
+export type EducationInput = z.input<typeof educationSchema>
+export type Education = z.output<typeof educationSchema>
 
 export const recommendationSchema = z.object({
   quote: z.string().min(1),

@@ -25,6 +25,7 @@ test('nav links scroll to each section and highlight it', async ({ page, isMobil
   for (const [label, id] of [
     ['About', 'about'],
     ['Work Experience', 'experience'],
+    ['Education', 'education'],
     ['Projects', 'projects'],
     ['Recommendations', 'recommendations'],
     ['Contact', 'contact'],
