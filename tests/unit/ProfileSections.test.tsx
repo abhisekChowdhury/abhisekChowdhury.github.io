@@ -1,8 +1,10 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
+import { Education } from '../../src/components/Education'
 import { Experience } from '../../src/components/Experience'
 import { Recommendations } from '../../src/components/Recommendations'
+import { education } from '../../src/content/education'
 import { experience } from '../../src/content/experience'
 import { recommendations } from '../../src/content/recommendations'
 
@@ -79,6 +81,38 @@ describe('profile sections', () => {
 
     await user.click(within(filters).getByRole('button', { name: 'All' }))
     expect(screen.getAllByRole('article')).toHaveLength(experience.length)
+  })
+
+  it('shows every school newest first, with coursework, activities and media', () => {
+    render(<Education />)
+
+    expect(screen.getByRole('heading', { name: 'Education' })).toBeInTheDocument()
+    expect(screen.getAllByRole('article').map((card) => card.getAttribute('aria-label'))).toEqual(
+      education.map((entry) => `${entry.program} at ${entry.school}`),
+    )
+
+    const foster = screen.getByRole('article', {
+      name: 'Master of Science - MS, Information Systems at UW Foster School of Business',
+    })
+    expect(
+      within(foster).getByRole('img', { name: 'UW Foster School of Business logo' }),
+    ).toBeVisible()
+    expect(
+      within(within(foster).getByRole('list', { name: /Coursework/ })).getByText(
+        'Product Management',
+      ),
+    ).toBeInTheDocument()
+    expect(within(foster).getByRole('link', { name: /Dawg Dash 2025/ })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/abhisek-chowdhury/overlay/Education/1104966643/treasury/',
+    )
+
+    const iiest = screen.getByRole('article', { name: /IIEST/ })
+    expect(within(iiest).getByText(/Chatarsis - Photography Club, Skating Club/)).toBeVisible()
+    expect(within(iiest).queryByRole('list', { name: /Coursework/ })).not.toBeInTheDocument()
+
+    // High schools are left off on purpose.
+    expect(screen.queryByText('High School')).not.toBeInTheDocument()
   })
 
   it('shows every published recommendation and nothing else', () => {
