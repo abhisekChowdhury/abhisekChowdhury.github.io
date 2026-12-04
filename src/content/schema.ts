@@ -41,7 +41,7 @@ export const experienceSchema = z.object({
 
 export type ExperienceInput = z.input<typeof experienceSchema>
 
-export const testimonialSchema = z.object({
+export const recommendationSchema = z.object({
   quote: z.string().min(1),
   name: z.string().min(1),
   // The recommender's LinkedIn headline, as written.
@@ -52,4 +52,4 @@ export const testimonialSchema = z.object({
   profileUrl: z.string().url().optional(),
 })
 
-export type TestimonialInput = z.input<typeof testimonialSchema>
+export type RecommendationInput = z.input<typeof recommendationSchema>

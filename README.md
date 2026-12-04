@@ -59,14 +59,14 @@ npx playwright install chromium
 
 All text and data live in `src/content/`. You should not need to touch the components to change what the site says.
 
-| File              | What it holds                                                   |
-| ----------------- | --------------------------------------------------------------- |
-| `site.ts`         | Name, hero line, bio, social links, avatar, Formspree form ID   |
-| `projects.ts`     | Every project. The first 4 marked `featured` get the large rows |
-| `experience.ts`   | Professional experience and accomplishments                     |
-| `testimonials.ts` | Recommendations approved for publication                        |
-| `skills.ts`       | Skill tiles in the About section                                |
-| `schema.ts`       | The rules each content entry must follow (checked by the tests) |
+| File                 | What it holds                                                   |
+| -------------------- | --------------------------------------------------------------- |
+| `site.ts`            | Name, hero line, bio, social links, avatar, Formspree form ID   |
+| `projects.ts`        | Every project. The first 4 marked `featured` get the large rows |
+| `experience.ts`      | Professional experience and accomplishments                     |
+| `recommendations.ts` | Recommendations approved for publication                        |
+| `skills.ts`          | Skill tiles in the About section                                |
+| `schema.ts`          | The rules each content entry must follow (checked by the tests) |
 
 ### Add a project
 
