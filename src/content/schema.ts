@@ -32,3 +32,24 @@ export const projectSchema = z.object({
 
 export type ProjectInput = z.input<typeof projectSchema>
 export type Project = z.output<typeof projectSchema>
+
+export const experienceSchema = z.object({
+  role: z.string().min(1),
+  company: z.string().min(1),
+  highlights: z.array(z.string().min(1)).min(1),
+})
+
+export type ExperienceInput = z.input<typeof experienceSchema>
+
+export const testimonialSchema = z.object({
+  quote: z.string().min(1),
+  name: z.string().min(1),
+  // The recommender's LinkedIn headline, as written.
+  headline: z.string().min(1),
+  // How the recommender knew Abhisek, e.g. "Worked on the same team".
+  relationship: z.string().min(1),
+  date: z.string().min(1),
+  profileUrl: z.string().url().optional(),
+})
+
+export type TestimonialInput = z.input<typeof testimonialSchema>

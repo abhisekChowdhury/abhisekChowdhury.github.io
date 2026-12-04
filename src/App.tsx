@@ -2,10 +2,12 @@ import { MotionConfig } from 'motion/react'
 import { lazy, Suspense } from 'react'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
+import { Experience } from './components/Experience'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Nav } from './components/Nav'
 import { Projects } from './components/Projects'
+import { Testimonials } from './components/Testimonials'
 import { SECTION_IDS } from './content/site'
 import { useActiveSection } from './hooks/useActiveSection'
 import { usePrefersReducedMotion } from './hooks/useMediaQuery'
@@ -32,7 +34,9 @@ export default function App() {
       <main>
         <Hero />
         <About />
+        <Experience />
         <Projects />
+        <Testimonials />
         <Contact />
       </main>
       <Footer />

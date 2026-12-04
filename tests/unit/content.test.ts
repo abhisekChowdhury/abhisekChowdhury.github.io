@@ -2,9 +2,16 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { featuredProjects, moreProjects, projects, rawProjects } from '../../src/content/projects'
-import { GITHUB_PROFILE, projectSchema } from '../../src/content/schema'
+import {
+  experienceSchema,
+  GITHUB_PROFILE,
+  projectSchema,
+  testimonialSchema,
+} from '../../src/content/schema'
 import { site } from '../../src/content/site'
 import { skills } from '../../src/content/skills'
+import { experience } from '../../src/content/experience'
+import { testimonials } from '../../src/content/testimonials'
 
 describe('projects content', () => {
   it.each(rawProjects.map((project) => [project.slug, project] as const))(
@@ -53,6 +60,24 @@ describe('site content', () => {
 
   it('has a bio', () => {
     expect(site.bio.length).toBeGreaterThan(0)
+  })
+})
+
+describe('experience content', () => {
+  it('matches the experience schema', () => {
+    for (const entry of experience) {
+      const result = experienceSchema.safeParse(entry)
+      expect(result.success, JSON.stringify(result.error?.issues)).toBe(true)
+    }
+  })
+})
+
+describe('testimonial content', () => {
+  it('matches the testimonial schema', () => {
+    for (const entry of testimonials) {
+      const result = testimonialSchema.safeParse(entry)
+      expect(result.success, JSON.stringify(result.error?.issues)).toBe(true)
+    }
   })
 })
 

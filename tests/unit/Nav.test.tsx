@@ -10,7 +10,9 @@ describe('Nav', () => {
     for (const [label, id] of [
       ['Home', 'home'],
       ['About', 'about'],
+      ['Experience', 'experience'],
       ['Projects', 'projects'],
+      ['Testimonials', 'testimonials'],
       ['Contact', 'contact'],
     ]) {
       expect(within(nav).getByRole('link', { name: label })).toHaveAttribute('href', `#${id}`)
