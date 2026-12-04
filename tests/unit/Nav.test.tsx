@@ -10,7 +10,7 @@ describe('Nav', () => {
     for (const [label, id] of [
       ['Home', 'home'],
       ['About', 'about'],
-      ['Experience', 'experience'],
+      ['Work Experience', 'experience'],
       ['Projects', 'projects'],
       ['Recommendations', 'recommendations'],
       ['Contact', 'contact'],
