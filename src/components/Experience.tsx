@@ -4,7 +4,7 @@ import { site } from '../content/site'
 import { ALL, CategoryFilter } from './CategoryFilter'
 import { SectionTitle } from './SectionTitle'
 
-// Filter buttons in the order categories first appear, so the newest role's category comes first.
+// Filter buttons in the order categories first appear: the lead category, then the rest.
 const categories = [ALL, ...new Set(experienceEntries.map((entry) => entry.category))]
 
 export function Experience() {

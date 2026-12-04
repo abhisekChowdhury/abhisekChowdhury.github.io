@@ -155,5 +155,11 @@ export const experience: ExperienceInput[] = [
   },
 ]
 
+// This category's roles are listed first, and its filter button comes right after "All".
+export const LEAD_CATEGORY = 'Software Engineering'
+
 // Parsed entries, with defaults filled in, for the components to use.
-export const experienceEntries = experience.map((entry) => experienceSchema.parse(entry))
+// Lead-category roles first, then the rest. Each group keeps the newest-first order above.
+export const experienceEntries = experience
+  .map((entry) => experienceSchema.parse(entry))
+  .sort((a, b) => Number(b.category === LEAD_CATEGORY) - Number(a.category === LEAD_CATEGORY))

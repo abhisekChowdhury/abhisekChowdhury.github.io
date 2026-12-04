@@ -37,6 +37,24 @@ describe('profile sections', () => {
     )
   })
 
+  it('lists Software Engineering roles and their filter first', () => {
+    render(<Experience />)
+
+    const filters = screen.getByRole('group', { name: 'Filter work experience by category' })
+    const buttons = within(filters).getAllByRole('button')
+    expect(buttons.map((button) => button.textContent).slice(0, 2)).toEqual([
+      'All',
+      'Software Engineering',
+    ])
+
+    const engineering = experience.filter((entry) => entry.category === 'Software Engineering')
+    const shown = screen.getAllByRole('article').map((card) => card.getAttribute('aria-label'))
+    expect(shown.slice(0, engineering.length)).toEqual(
+      engineering.map((entry) => `${entry.role} at ${entry.company}`),
+    )
+    expect(shown).toHaveLength(experience.length)
+  })
+
   it('filters work experience by category', async () => {
     const user = userEvent.setup()
     render(<Experience />)
