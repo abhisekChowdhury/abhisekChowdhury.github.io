@@ -12,7 +12,7 @@ describe('Nav', () => {
       ['About', 'about'],
       ['Experience', 'experience'],
       ['Projects', 'projects'],
-      ['Testimonials', 'testimonials'],
+      ['Recommendations', 'recommendations'],
       ['Contact', 'contact'],
     ]) {
       expect(within(nav).getByRole('link', { name: label })).toHaveAttribute('href', `#${id}`)

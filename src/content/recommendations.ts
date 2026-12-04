@@ -1,8 +1,8 @@
-import type { TestimonialInput } from './schema'
+import type { RecommendationInput } from './schema'
 
 // Add only genuine recommendations that are approved for publication.
 // Quotes are copied word for word from LinkedIn (profile_artifacts/linkedin-recommendations.html).
-export const testimonials: TestimonialInput[] = [
+export const recommendations: RecommendationInput[] = [
   {
     quote:
       "I had the privilege to work with Abhisek during my time at LandSure, and I can say that he's been my favourite developer to collaborate with. He's always thinking deeply about the software he's creating, not simply writing the code that works, but designing robust components which perform well, and are easy to maintain beyond the initial feature request. As my frequent pair programmer, he was able to explain clearly to me parts of our systems that I didn't understand (I struggled with TypeScript and Angular), and just as eager to hear my knowledge as well. Best of all, he communicates well, either in person, on calls, or in writing. I know I can check his tickets and see clear updates, both in terms of technical design and updated estimates. Outside of a pure technical setting, he's fun to chat with, empathetic, and just all around a good friend. All in all, Abhisek is a strong addition to any team!",

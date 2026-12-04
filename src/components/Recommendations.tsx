@@ -1,36 +1,36 @@
-import { testimonials } from '../content/testimonials'
+import { recommendations } from '../content/recommendations'
 import { SectionTitle } from './SectionTitle'
 
-export function Testimonials() {
+export function Recommendations() {
   return (
-    <section id="testimonials" className="section">
-      <SectionTitle>Testimonials</SectionTitle>
-      {testimonials.length > 0 ? (
+    <section id="recommendations" className="section">
+      <SectionTitle>Recommendations</SectionTitle>
+      {recommendations.length > 0 ? (
         <div className="mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-2">
-          {testimonials.map((testimonial) => (
+          {recommendations.map((recommendation) => (
             <figure
-              key={`${testimonial.name}-${testimonial.date}`}
+              key={`${recommendation.name}-${recommendation.date}`}
               className="flex flex-col rounded-lg border border-white/10 bg-surface p-6 md:p-8"
             >
               <blockquote className="flex-1 text-lg leading-relaxed text-muted">
-                “{testimonial.quote}”
+                “{recommendation.quote}”
               </blockquote>
               <figcaption className="mt-6 font-semibold text-white">
-                {testimonial.profileUrl ? (
+                {recommendation.profileUrl ? (
                   <a
-                    href={testimonial.profileUrl}
+                    href={recommendation.profileUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="underline-link"
                   >
-                    {testimonial.name}
+                    {recommendation.name}
                   </a>
                 ) : (
-                  testimonial.name
+                  recommendation.name
                 )}
-                <span className="block font-normal text-muted">{testimonial.headline}</span>
+                <span className="block font-normal text-muted">{recommendation.headline}</span>
                 <span className="mt-1 block text-sm font-normal text-accent">
-                  {testimonial.relationship} · {testimonial.date}
+                  {recommendation.relationship} · {recommendation.date}
                 </span>
               </figcaption>
             </figure>
@@ -38,7 +38,7 @@ export function Testimonials() {
         </div>
       ) : (
         <p className="mx-auto max-w-2xl px-6 text-center text-lg text-muted">
-          Testimonials will be added when recommendations are available to share.
+          Recommendations will be added when they are available to share.
         </p>
       )}
     </section>

@@ -25,7 +25,7 @@ test('nav links scroll to each section and highlight it', async ({ page, isMobil
     ['About', 'about'],
     ['Experience', 'experience'],
     ['Projects', 'projects'],
-    ['Testimonials', 'testimonials'],
+    ['Recommendations', 'recommendations'],
     ['Contact', 'contact'],
   ] as const) {
     if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click()

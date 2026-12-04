@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { Experience } from '../../src/components/Experience'
-import { Testimonials } from '../../src/components/Testimonials'
-import { testimonials } from '../../src/content/testimonials'
+import { Recommendations } from '../../src/components/Recommendations'
+import { recommendations } from '../../src/content/recommendations'
 
 describe('profile sections', () => {
   it('shows verified experience highlights and links to LinkedIn', () => {
@@ -20,18 +20,18 @@ describe('profile sections', () => {
   })
 
   it('shows every published recommendation and nothing else', () => {
-    render(<Testimonials />)
+    render(<Recommendations />)
 
-    expect(screen.getByRole('heading', { name: 'Testimonials' })).toBeInTheDocument()
-    expect(screen.getAllByRole('figure')).toHaveLength(testimonials.length)
-    for (const testimonial of testimonials) {
-      expect(screen.getByText(testimonial.name)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Recommendations' })).toBeInTheDocument()
+    expect(screen.getAllByRole('figure')).toHaveLength(recommendations.length)
+    for (const recommendation of recommendations) {
+      expect(screen.getByText(recommendation.name)).toBeInTheDocument()
       expect(
-        screen.getByText((_, element) => element?.textContent === `“${testimonial.quote}”`),
+        screen.getByText((_, element) => element?.textContent === `“${recommendation.quote}”`),
       ).toBeInTheDocument()
     }
     expect(
-      screen.queryByText('Testimonials will be added when recommendations are available to share.'),
+      screen.queryByText('Recommendations will be added when they are available to share.'),
     ).not.toBeInTheDocument()
   })
 })

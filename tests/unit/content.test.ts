@@ -6,12 +6,12 @@ import {
   experienceSchema,
   GITHUB_PROFILE,
   projectSchema,
-  testimonialSchema,
+  recommendationSchema,
 } from '../../src/content/schema'
 import { site } from '../../src/content/site'
 import { skills } from '../../src/content/skills'
 import { experience } from '../../src/content/experience'
-import { testimonials } from '../../src/content/testimonials'
+import { recommendations } from '../../src/content/recommendations'
 
 describe('projects content', () => {
   it.each(rawProjects.map((project) => [project.slug, project] as const))(
@@ -72,10 +72,10 @@ describe('experience content', () => {
   })
 })
 
-describe('testimonial content', () => {
-  it('matches the testimonial schema', () => {
-    for (const entry of testimonials) {
-      const result = testimonialSchema.safeParse(entry)
+describe('recommendation content', () => {
+  it('matches the recommendation schema', () => {
+    for (const entry of recommendations) {
+      const result = recommendationSchema.safeParse(entry)
       expect(result.success, JSON.stringify(result.error?.issues)).toBe(true)
     }
   })
