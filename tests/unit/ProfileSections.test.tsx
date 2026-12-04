@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { Experience } from '../../src/components/Experience'
 import { Testimonials } from '../../src/components/Testimonials'
+import { testimonials } from '../../src/content/testimonials'
 
 describe('profile sections', () => {
   it('shows verified experience highlights and links to LinkedIn', () => {
@@ -18,13 +19,19 @@ describe('profile sections', () => {
     )
   })
 
-  it('does not invent testimonials when no recommendations are provided', () => {
+  it('shows every published recommendation and nothing else', () => {
     render(<Testimonials />)
 
     expect(screen.getByRole('heading', { name: 'Testimonials' })).toBeInTheDocument()
+    expect(screen.getAllByRole('figure')).toHaveLength(testimonials.length)
+    for (const testimonial of testimonials) {
+      expect(screen.getByText(testimonial.name)).toBeInTheDocument()
+      expect(
+        screen.getByText((_, element) => element?.textContent === `“${testimonial.quote}”`),
+      ).toBeInTheDocument()
+    }
     expect(
-      screen.getByText('Testimonials will be added when recommendations are available to share.'),
-    ).toBeInTheDocument()
-    expect(screen.queryByRole('figure')).not.toBeInTheDocument()
+      screen.queryByText('Testimonials will be added when recommendations are available to share.'),
+    ).not.toBeInTheDocument()
   })
 })

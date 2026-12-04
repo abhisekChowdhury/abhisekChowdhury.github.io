@@ -9,16 +9,28 @@ export function Testimonials() {
         <div className="mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-2">
           {testimonials.map((testimonial) => (
             <figure
-              key={`${testimonial.name}-${testimonial.company}`}
-              className="rounded-lg border border-white/10 bg-surface p-6 md:p-8"
+              key={`${testimonial.name}-${testimonial.date}`}
+              className="flex flex-col rounded-lg border border-white/10 bg-surface p-6 md:p-8"
             >
-              <blockquote className="text-lg leading-relaxed text-muted">
+              <blockquote className="flex-1 text-lg leading-relaxed text-muted">
                 “{testimonial.quote}”
               </blockquote>
               <figcaption className="mt-6 font-semibold text-white">
-                {testimonial.name}
-                <span className="block font-normal text-muted">
-                  {testimonial.role}, {testimonial.company}
+                {testimonial.profileUrl ? (
+                  <a
+                    href={testimonial.profileUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline-link"
+                  >
+                    {testimonial.name}
+                  </a>
+                ) : (
+                  testimonial.name
+                )}
+                <span className="block font-normal text-muted">{testimonial.headline}</span>
+                <span className="mt-1 block text-sm font-normal text-accent">
+                  {testimonial.relationship} · {testimonial.date}
                 </span>
               </figcaption>
             </figure>
