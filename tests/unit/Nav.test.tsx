@@ -11,6 +11,7 @@ describe('Nav', () => {
       ['Home', 'home'],
       ['About', 'about'],
       ['Work Experience', 'experience'],
+      ['Education', 'education'],
       ['Projects', 'projects'],
       ['Recommendations', 'recommendations'],
       ['Contact', 'contact'],
